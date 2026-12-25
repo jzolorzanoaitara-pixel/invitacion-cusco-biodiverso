@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación | Cusco Biodiverso</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  font-family: Georgia, serif;
+  background: #e9e5d8;
+  color: #294536;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+.invitation {
+  background: #fffdf6;
+  padding: 30px 24px;
+  border: 1px solid #c7b78c;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px #0002;
+  text-align: center;
+}
+
+.envelope {
+  cursor: pointer;
+  padding: 45px 20px;
+  background: #244b38;
+  color: #f8efd9;
+  border-radius: 10px;
+  border: 3px solid #c8ad70;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: scale(1.02);
+}
+
+.envelope h1 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.tap {
+  color: #e4cc91;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.letter {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.greeting {
+  color: #a27e3d;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  color: #244b38;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 18px 0;
+}
+
+.book-cover {
+  margin: 25px auto;
+  max-width: 310px;
+}
+
+.book-cover img {
+  width: 100%;
+  display: block;
+  border: 5px solid #d5c69e;
+  border-radius: 5px;
+  box-shadow: 0 7px 20px #0003;
+}
+
+.cover-error {
+  display: none;
+  color: #9b4b36;
+  font-size: 13px;
+}
+
+.section-title {
+  margin-top: 32px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #c8ad70;
+  color: #a27e3d;
+  font-size: 21px;
+}
+
+.details {
+  text-align: left;
+  line-height: 1.7;
+  font-size: 15px;
+  padding: 0 8px;
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+  background: #244b38;
+  color: #fff8e8;
+  padding: 13px 20px;
+  border-radius: 7px;
+  margin: 12px auto;
+  border: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #39664d;
+}
+
+.dress-code {
+  background: #f3efe2;
+  border-left: 4px solid #b99a5b;
+  padding: 15px;
+  margin-top: 15px;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+th {
+  background: #244b38;
+  color: #fff8e8;
+  padding: 10px 8px;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #d8cfb8;
+  vertical-align: top;
+}
+
+tr:nth-child(even) {
+  background: #f5f1e7;
+}
+
+.footer {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid #c8ad70;
+  color: #8b774e;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: #244b38;
+  font-size: 21px;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #244b38;
+  line-height: 1.6;
+}
+
+.signature .unit {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: .3px;
+}
+
+.signature .institution {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .invitation {
+    padding: 22px 15px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .message {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<main class="invitation">
+
+  <!-- SOBRE INICIAL -->
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div style="font-size:45px;">✉</div>
+
+    <h1>Una invitación especial</h1>
+
+    <p>
+      Una celebración por nuestra biodiversidad
+      y el compromiso con la conservación.
+    </p>
+
+    <div class="tap">
+      Toca aquí para abrir tu invitación ✨
+    </div>
+  </div>
+
+  <!-- CARTA DE INVITACIÓN -->
+  <div class="letter" id="letter">
+
+    <p class="greeting">¡Felices fiestas!</p>
+
+    <p class="message">
+      Aprovechamos esta ocasión especial para desearte una
+      <strong>¡Feliz Navidad!</strong> Que estas fiestas estén
+      llenas de alegría, unión y esperanza.
+    </p>
+
+    <p class="message">
+      Asimismo, queremos hacerte una cordial invitación para
+      compartir una fecha muy especial: el lanzamiento del libro
+      <strong>
+        <em>Cusco Biodiverso: Un viaje por sus Áreas de Conservación Regional</em>
+      </strong>
+      y la celebración de un nuevo aniversario de las Áreas de
+      Conservación Regional <strong>Choquequirao y Ausangate</strong>.
+    </p>
+
+    <p class="message">
+      Será una oportunidad para reencontrarnos, celebrar los
+      logros alcanzados y reconocer el compromiso de quienes
+      contribuyen día a día a la conservación de nuestra
+      biodiversidad y patrimonio natural.
+    </p>
+
+    <!-- PORTADA DEL LIBRO -->
+    <div class="book-cover">
+
+      <img
+        src="https://drive.google.com/thumbnail?id=1neOgjQ6EM6xmcOt_ooAlOErYcFtNHHM-&sz=w1200"
+        alt="Portada del libro Cusco Biodiverso"
+        onerror="this.style.display='none'; document.getElementById('coverError').style.display='block';">
+
+      <p class="cover-error" id="coverError">
+        No se pudo cargar la portada. Verifica los permisos
+        de acceso de Google Drive.
+      </p>
+
+    </div>
+
+    <!-- FECHA -->
+    <h3 class="section-title">📅 Fecha y hora</h3>
+
+    <div class="details">
+      <p>
+        <strong>Fecha:</strong> Lunes, 28 de diciembre de 2026.
+      </p>
+
+      <p>
+        <strong>Hora:</strong> 14:00 horas.
+      </p>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <h3 class="section-title">📍 Ubicación</h3>
+
+    <div class="details">
+      <p>
+        <strong>Lugar:</strong> Auditorio de la Sede Central
+        del Gobierno Regional Cusco.
+      </p>
+
+      <p>
+        <strong>Dirección:</strong> Av. Tomasa Tito Condemayta
+        N.° 1101, distrito de Wanchaq, Cusco.
+      </p>
+    </div>
+
+    <a class="button"
+       href="https://www.google.com/maps/search/?api=1&query=Av.+Tomasa+Tito+Condemayta+1101+Wanchaq+Cusco"
+       target="_blank">
+       Ver ubicación en Google Maps
+    </a>
+
+    <!-- VESTIMENTA -->
+    <h3 class="section-title">👔 Código de vestimenta</h3>
+
+    <div class="dress-code">
+      <p><strong>Varones:</strong> Terno.</p>
+      <p><strong>Mujeres:</strong> Vestido o traje oscuro.</p>
+    </div>
+
+    <!-- COMISIÓN DE TAREAS -->
+    <h3 class="section-title">🤝 Comisión de tareas</h3>
+
+    <p class="message">
+      Compartimos la distribución de responsabilidades y
+      equipos de apoyo para la organización de esta celebración.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Área / Comisión</th>
+            <th>Responsable(s)</th>
+            <th>Equipo de apoyo</th>
+            <th>Tareas y observaciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <strong>Acondicionamiento del Local</strong><br>
+              (Auditorio Sede Central GORE)
+            </td>
+            <td>Karen Uchupe y María Jesús</td>
+            <td>
+              Erick, Percy, Joel, Claudia, Flora,
+              Rosy, Oswaldo y Rousse
+            </td>
+            <td>
+              Preparación del auditorio a las <strong>12:00</strong>.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>Banners, Proyector y Equipos</strong></td>
+            <td>Flora</td>
+            <td>María y Percy</td>
+            <td>Instalación y soporte técnico audiovisual.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Conducción del Evento</strong></td>
+            <td>Carlos Surco y María Jesús Díaz</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+
+          <tr>
+            <td><strong>Inscripción, Recepción y Edecanes</strong></td>
+            <td>JPZ y Meidi</td>
+            <td>
+              <strong>Inscripción/puerta:</strong>
+              Waldir, Adara y Karen Mendoza.<br><br>
+              <strong>Recepción:</strong>
+              2 señoritas (Señorita 1 y 2).
+            </td>
+            <td>Listos desde las <strong>14:15</strong>.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Material Audiovisual (Fotos y Videos)</strong></td>
+            <td>—</td>
+            <td>Vidal, Alex y Percy</td>
+            <td>Cobertura fotográfica y de video.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Merchandising y Recordatorios</strong></td>
+            <td>JPZ y Meidi (Entrega)</td>
+            <td>Claudia, Yenny y Marcela</td>
+            <td>
+              Organización y distribución de recordatorios y libros.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>Alimentación</strong></td>
+            <td>Yhony</td>
+            <td>Waldir y Wendy</td>
+            <td>Coordinación y reparto de refrigerios/almuerzos.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Atención a Prensa</strong></td>
+            <td>Harol</td>
+            <td>Karen Mendoza</td>
+            <td>Recepción y facilidades a medios de comunicación.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Atención a Danza</strong></td>
+            <td>Harol</td>
+            <td>Oswaldo</td>
+            <td>Coordinación con el elenco artístico.</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MENSAJE FINAL -->
+    <div class="footer">
+
+      <strong>¡Contamos con tu apoyo!</strong>
+
+      <p>
+        Tu participación y compromiso son fundamentales
+        para hacer de esta celebración un momento especial.
+        Sigamos trabajando juntos por la conservación de
+        nuestra biodiversidad.
+      </p>
+
+      <p>🌿 ¡Te esperamos! 🌿</p>
+
+      <div class="signature">
+
+        <p class="unit">
+          UNIDAD FUNCIONAL DE ÁREAS DE CONSERVACIÓN REGIONAL
+        </p>
+
+        <p class="institution">
+          GOBIERNO REGIONAL DEL CUSCO
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</main>
+</div>
+
+<script>
+
+/* MELODÍA INSTRUMENTAL */
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  [523.25, 659.25],
+  [587.33, 783.99],
+  [659.25, 880.00],
+  [587.33, 783.99],
+  [523.25, 659.25],
+  [392.00, 587.33],
+  [440.00, 659.25],
+  [523.25, 783.99]
+];
+
+/* REPRODUCIR NOTAS */
+function playNote(frequencies) {
+
+  if (!audioContext || !musicPlaying) return;
+
+  const now = audioContext.currentTime;
+
+  frequencies.forEach((frequency, index) => {
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = index === 0 ? "sine" : "triangle";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      index === 0 ? 0.035 : 0.014,
+      now + 0.12
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 1.5
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 1.6);
+
+  });
+}
+
+/* SIGUIENTE NOTA */
+function nextNote() {
+
+  if (!musicPlaying) return;
+
+  playNote(melody[noteIndex]);
+
+  noteIndex = (noteIndex + 1) % melody.length;
+
+}
+
+/* ABRIR SOBRE Y COMENZAR MÚSICA */
+async function openLetter() {
+
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  if (letter.classList.contains("show")) return;
+
+  envelope.style.display = "none";
+  letter.classList.add("show");
+
+  try {
+
+    const AudioClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioClass) return;
+
+    audioContext = new AudioClass();
+
+    await audioContext.resume();
+
+    musicPlaying = true;
+
+    nextNote();
+
+    musicTimer = setInterval(nextNote, 1100);
+
+  } catch (error) {
+
+    console.log("No se pudo iniciar el audio.");
+
+  }
+
+}
+
+/* DETENER MÚSICA AL SALIR */
+window.addEventListener("pagehide", () => {
+
+  musicPlaying = false;
+
+  clearInterval(musicTimer);
+
+  if (audioContext) {
+    audioContext.close();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
